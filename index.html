@@ -298,32 +298,92 @@ Activity :CMR
 Activity Details : CMR`
       };
 
+      const FIELD_ALIASES = [
+        { key: "siteId", patterns: ["site\\s*id"] },
+        { key: "teamName", patterns: ["team\\s*name", "technician\\s*name"] },
+        { key: "whatsapp", patterns: ["whatsapp\\s*contact", "whatsapp\\s*number", "whatsapp"] },
+        { key: "contact", patterns: ["contact\\s*number", "contact"] },
+        { key: "mobile", patterns: ["mobile\\s*number", "mobile\\s*no", "mobile"] },
+        { key: "company", patterns: ["company\\s*name", "company"] },
+        { key: "operator", patterns: ["operator"] },
+        { key: "tcnRaw", patterns: ["tcn\\s*number", "tcnnumber", "tcn\\s*no", "tcn"] }
+      ];
+
+      function matchLineField(line) {
+        // Strip leading WhatsApp export prefixes like "[21/12, 11:43 pm] Abid Shaik:"
+        const cleanedLine = line.replace(/^\s*\[[^\]]+\]\s*[^:]+:\s*/, "").trim();
+        if (!cleanedLine) return null;
+
+        for (const field of FIELD_ALIASES) {
+          for (const pat of field.patterns) {
+            // Match label followed by any separator: :, ., ,, -, --, _, =, or whitespace
+            const regex = new RegExp(
+              `^${pat}\\s*(?:[:.,=\\-_]+|\\s+)\\s*(.*)$`,
+              "i"
+            );
+            const match = cleanedLine.match(regex);
+            if (match) {
+              return { key: field.key, value: (match[1] || "").trim() };
+            }
+          }
+        }
+        return null;
+      }
+
+      function normalizeSaTcn(text) {
+        if (!text) return "";
+        // Match SA followed by -, space, or direct digits
+        const saMatch = text.match(/\bSA[\s\-_]*(\d{6,})\b/i);
+        if (saMatch) {
+          return `SA-${saMatch[1]}`;
+        }
+        return "";
+      }
+
       function parseRawFields(text) {
         const data = {};
         const lines = text.split(/\r?\n/);
 
-        for (const line of lines) {
-          const idx = line.indexOf(":");
-          if (idx === -1) continue;
-          const key = line.slice(0, idx).trim().toLowerCase().replace(/\s+/g, " ");
-          const value = line.slice(idx + 1).trim();
-          if (key) data[key] = value;
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const parsed = matchLineField(line);
+          if (!parsed) continue;
+
+          let val = parsed.value;
+          // If TCN label has no value on the same line, check the next non-empty line
+          if (parsed.key === "tcnRaw" && !val) {
+            for (let j = i + 1; j < lines.length; j++) {
+              const nextTrimmed = lines[j].trim();
+              if (!nextTrimmed) continue;
+              if (matchLineField(nextTrimmed)) break;
+              val = nextTrimmed;
+              break;
+            }
+          }
+
+          if (parsed.key === "tcnRaw") {
+            data.tcnRaw = data.tcnRaw ? `${data.tcnRaw} ${val}` : val;
+          } else if (!data[parsed.key] && val) {
+            data[parsed.key] = val;
+          }
         }
 
-        const siteId = (data["site id"] || "").trim();
-        const teamName = (data["team name"] || data["technician name"] || "").trim();
-        const mobile = (data["mobile number"] || data["whatsapp contact"] || "").trim();
-        const company = (data["company"] || "").trim();
-        const operator = (data["operator"] || "").trim();
-        const tcnRaw = (data["tcn number"] || data["tcnnumber"] || data["tcn"] || "").trim();
+        const siteId = (data.siteId || "").trim();
+        const teamName = (data.teamName || "").trim();
+        const mobile = (data.mobile || data.contact || data.whatsapp || "").trim();
+        const company = (data.company || "").trim();
+        const operator = (data.operator || "").trim();
+        const tcnRaw = (data.tcnRaw || "").trim();
 
         // CRQ নাম্বার পুরো টেক্সট থেকে খুঁজবে (থাকলে ব্র্যাকেটে বসবে, না থাকলে বাদ)
         const crqMatch = text.match(/\bCRQ[-_\s]?[A-Z0-9]+\b/i);
         const crqNumber = crqMatch ? crqMatch[0].replace(/[-_\s]+/g, "").toUpperCase() : "";
 
-        // TCN থেকে CRQ আলাদা করে পরিষ্কার SA/TCN নম্বর বের করা
+        // TCN থেকে CRQ আলাদা করে পরিষ্কার SA/TCN নম্বর বের করা (SA-..., SA..., SA ...)
+        const tcnSource = `${tcnRaw} ${text}`;
+        const saNormalized = normalizeSaTcn(tcnSource);
         const tcnWithoutCrq = crqMatch ? tcnRaw.replace(crqMatch[0], "") : tcnRaw;
-        const tcnClean = tcnWithoutCrq.replace(/[^a-zA-Z0-9]/g, "");
+        const tcnClean = saNormalized || tcnWithoutCrq.replace(/\[[^\]]+\][^:]*:\s*/g, "").replace(/\bMDT\b\s*:?/gi, "").replace(/[^a-zA-Z0-9-]/g, "").replace(/^-+|-+$/g, "");
 
         // CMR এর জন্য PR নাম্বার
         const prMatch = (tcnRaw + "\n" + text).match(/\bPR\d+\b/i);
