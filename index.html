@@ -446,9 +446,9 @@ Activity Details : CMR`
         if (!text) return;
         try {
           await navigator.clipboard.writeText(text);
-          $("#toast").text("কপি হয়ে গেছে!");
+          $("#toast").text("Copy successfully");
         } catch {
-          $("#toast").text("কপি করা যায়নি, ম্যানুয়ালি কপি করুন।");
+          $("#toast").text("Could not be copied; please copy manually.");
         }
       });
 
