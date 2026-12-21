@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Converter</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 24px 64px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1 0 auto;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--card-2);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button.action-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .output-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #7dd3fc;
+      word-break: break-word;
+      min-height: 62px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 3px;
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #4ade80;
+      min-height: 20px;
+    }
+
+    /* Bottom Footer / Navbar bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background-color: #0b1220; /* Footer / Navbar Background Color (ন্যাভবার কালার) */
+      color: #94a3b8; /* Footer / Navbar Font Color (ফন্ট কালার) */
+      border-top: 1px solid #334155; /* Top Border Color (বর্ডার কালার) */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Raw Format Converter</h1>
+      <p>Paste the raw format and click Submit / Format—the NVD / CMR lines will be generated automatically below.</p>
+    </div>
+
+    <div class="card">
+      <div class="top-bar">
+        <div class="mode-switch" role="tablist" aria-label="Activity Mode">
+          <button type="button" class="mode-btn active" id="thirdPartyBtn" data-mode="3rd-party">3rd Party</button>
+          <button type="button" class="mode-btn" id="cmrBtn" data-mode="cmr">CMR</button>
+        </div>
+      </div>
+
+      <label for="rawInput" id="inputLabel">Raw Format Input (3rd Party)</label>
+      <textarea id="rawInput" placeholder="Paste here..."></textarea>
+
+      <div class="actions">
+        <button type="button" class="action-btn btn-primary" id="submitBtn">Format Output</button>
+        <button type="button" class="action-btn btn-secondary" id="sampleBtn">Load Sample</button>
+        <button type="button" class="action-btn btn-secondary" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="outputText">Formatted Output</label>
+      <div class="output-box" id="outputText"></div>
+
+      <div class="actions">
+        <button type="button" class="action-btn btn-success" id="copyBtn">Copy Output</button>
+      </div>
+      <div class="toast" id="toast"></div>
+
+      <div class="meta-grid" id="metaGrid"></div>
+    </div>
+  </div>
+
+  <!-- Footer / Bottom Navbar -->
+  <footer class="bottom-bar" aria-label="Developer Credit">
+    Develop by Iqbal
+  </footer>
+
+  <script>
+    $(function () {
+      let currentMode = "3rd-party";
+
+      const samples = {
+        "3rd-party": `Site ID : ZTB237
+Team Name : Saifullah
+WhatsApp Contact : 0550748577
+Mobile Number : 0550748577
+Company : GBH
+Operator : STC
+TCN Number : SA-2026122004008592 - CRQ000001345788
+Activity : installation
+Activity Details : N71`,
+
+        "cmr": `Site ID :ZMM998
+Team Name : Majid khan
+WhatsApp Contact :0539076039
+Mobile Number  :0539076039
+Company : Nokia MS
+Operator : Nokia
+TCNNumber :
+PR00045896074
+Activity :CMR
+Activity Details : CMR`
+      };
+
+      function parseRawFields(text) {
+        const data = {};
+        const lines = text.split(/\r?\n/);
+
+        for (const line of lines) {
+          const idx = line.indexOf(":");
+          if (idx === -1) continue;
+          const key = line.slice(0, idx).trim().toLowerCase().replace(/\s+/g, " ");
+          const value = line.slice(idx + 1).trim();
+          if (key) data[key] = value;
+        }
+
+        const siteId = (data["site id"] || "").trim();
+        const teamName = (data["team name"] || data["technician name"] || "").trim();
+        const mobile = (data["mobile number"] || data["whatsapp contact"] || "").trim();
+        const company = (data["company"] || "").trim();
+        const operator = (data["operator"] || "").trim();
+        const tcnRaw = (data["tcn number"] || data["tcnnumber"] || data["tcn"] || "").trim();
+
+        // CRQ নাম্বার পুরো টেক্সট থেকে খুঁজবে (থাকলে ব্র্যাকেটে বসবে, না থাকলে বাদ)
+        const crqMatch = text.match(/\bCRQ[-_\s]?[A-Z0-9]+\b/i);
+        const crqNumber = crqMatch ? crqMatch[0].replace(/[-_\s]+/g, "").toUpperCase() : "";
+
+        // TCN থেকে CRQ আলাদা করে পরিষ্কার SA/TCN নম্বর বের করা
+        const tcnWithoutCrq = crqMatch ? tcnRaw.replace(crqMatch[0], "") : tcnRaw;
+        const tcnClean = tcnWithoutCrq.replace(/[^a-zA-Z0-9]/g, "");
+
+        // CMR এর জন্য PR নাম্বার
+        const prMatch = (tcnRaw + "\n" + text).match(/\bPR\d+\b/i);
+        const prNumber = prMatch ? prMatch[0].toUpperCase() : "";
+
+        return {
+          siteId,
+          teamName,
+          mobile,
+          company,
+          operator,
+          tcnClean,
+          crqNumber,
+          prNumber
+        };
+      }
+
+      function buildFormattedOutput(mode, info) {
+        if (!info.siteId && !info.teamName && !info.mobile && !info.tcnClean && !info.prNumber) {
+          return "";
+        }
+
+        if (mode === "cmr") {
+          const prPart = info.prNumber ? ` (${info.prNumber})` : "";
+          return `${info.siteId}, (NVD) Telecom team was at site for CMR activity${prPart}`
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        const crqPart = info.crqNumber ? ` - (${info.crqNumber})` : "";
+        return `${info.siteId}, (NVD) ${info.teamName} ${info.mobile} from ${info.company} company team working at site, ${info.tcnClean}${crqPart}`
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function renderMeta(mode, info) {
+        const items =
+          mode === "cmr"
+            ? [
+                { label: "Site ID", value: info.siteId || "-" },
+                { label: "Team Name", value: info.teamName || "-" },
+                { label: "Contact", value: info.mobile || "-" },
+                { label: "Company", value: info.company || "-" },
+                { label: "PR Number", value: info.prNumber || "-" },
+                { label: "Operator", value: info.operator || "-" }
+              ]
+            : [
+                { label: "Site ID", value: info.siteId || "-" },
+                { label: "Name / Team", value: info.teamName || "-" },
+                { label: "Contact", value: info.mobile || "-" },
+                { label: "Company", value: info.company || "-" },
+                { label: "TCN", value: info.tcnClean || "-" },
+                { label: "CRQ", value: info.crqNumber || "-" },
+                { label: "Operator", value: info.operator || "-" }
+              ];
+
+        const html = items
+          .map((item) => `<div class="meta-item"><span>${item.label}</span>${item.value}</div>`)
+          .join("");
+
+        $("#metaGrid").html(html);
+      }
+
+      function runFormat() {
+        const rawText = $("#rawInput").val();
+        if (!rawText.trim()) {
+          $("#outputText").text("");
+          $("#metaGrid").empty();
+          $("#toast").text("");
+          return;
+        }
+
+        const info = parseRawFields(rawText);
+        const formatted = buildFormattedOutput(currentMode, info);
+
+        $("#outputText").text(formatted);
+        renderMeta(currentMode, info);
+        $("#toast").text("");
+      }
+
+      function switchMode(mode) {
+        currentMode = mode;
+        $(".mode-btn").removeClass("active");
+        $(`.mode-btn[data-mode="${mode}"]`).addClass("active");
+
+        const labelText = mode === "cmr" ? "Raw Format Input (CMR)" : "Raw Format Input (3rd Party)";
+        $("#inputLabel").text(labelText);
+
+        // মোড বদলালে বক্স খালি থাকবে (placeholder: Paste here...)
+        $("#rawInput").val("").attr("placeholder", "Paste here...");
+        $("#outputText").text("");
+        $("#metaGrid").empty();
+        $("#toast").text("");
+      }
+
+      $("#thirdPartyBtn").on("click", function () {
+        switchMode("3rd-party");
+      });
+
+      $("#cmrBtn").on("click", function () {
+        switchMode("cmr");
+      });
+
+      $("#submitBtn").on("click", runFormat);
+
+      $("#sampleBtn").on("click", function () {
+        $("#rawInput").val(samples[currentMode]);
+        runFormat();
+      });
+
+      $("#clearBtn").on("click", function () {
+        $("#rawInput").val("");
+        $("#outputText").text("");
+        $("#metaGrid").empty();
+        $("#toast").text("");
+      });
+
+      $("#copyBtn").on("click", async function () {
+        const text = $("#outputText").text().trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          $("#toast").text("কপি হয়ে গেছে!");
+        } catch {
+          $("#toast").text("কপি করা যায়নি, ম্যানুয়ালি কপি করুন।");
+        }
+      });
+
+      // পেজ লোডে বক্স সবসময় খালি থাকবে
+      switchMode("3rd-party");
+    });
+  </script>
+</body>
+</html>
