@@ -15,6 +15,8 @@
       --accent: #38bdf8;
       --accent-hover: #0284c7;
       --success: #22c55e;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
       --border: #334155;
     }
 
@@ -71,11 +73,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .mode-switch {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 8px;
       background: var(--card-2);
       padding: 5px;
@@ -108,23 +111,226 @@
       color: #e2e8f0;
     }
 
-    textarea {
+    textarea,
+    input[type="text"],
+    select {
       width: 100%;
-      min-height: 220px;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 12px 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.92rem;
       line-height: 1.5;
-      resize: vertical;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
-    textarea:focus {
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus,
+    select:focus {
       border-color: var(--accent);
+    }
+
+    .field-error {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    }
+
+    .delay-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .delay-grid-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .delay-field {
+      margin-bottom: 16px;
+    }
+
+    .delay-bottom-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .delay-bottom-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mail-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 18px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-label {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0 !important;
+      cursor: pointer;
+      font-weight: 500 !important;
+      color: var(--text) !important;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .delay-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .delay-header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .btn-select-dropdown {
+      background: var(--accent-hover);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-select-dropdown:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 310px;
+      max-width: 90vw;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px;
+      z-index: 40;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-option {
+      display: flex !important;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500 !important;
+      color: var(--text) !important;
+      margin-bottom: 4px !important;
+    }
+
+    .dropdown-option:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .dropdown-option:hover {
+      background: var(--card-2);
+    }
+
+    .dropdown-option input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .selected-reasons-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 92px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+    }
+
+    .reason-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .reason-chip button {
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .reason-placeholder {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-style: italic;
     }
 
     .actions {
@@ -137,7 +343,7 @@
     button.action-btn {
       border: none;
       border-radius: 9px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
@@ -168,6 +374,19 @@
       color: #052e16;
     }
 
+    .btn-success:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
     .output-box {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -178,7 +397,7 @@
       line-height: 1.6;
       color: #7dd3fc;
       word-break: break-word;
-      min-height: 62px;
+      min-height: 76px;
     }
 
     .meta-grid {
@@ -205,9 +424,24 @@
 
     .toast {
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: #4ade80;
-      min-height: 20px;
+      min-height: 22px;
+      line-height: 1.5;
+    }
+
+    .toast.error {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
     }
 
     /* Bottom Footer / Navbar bar */
@@ -217,9 +451,9 @@
       right: 0;
       bottom: 0;
       height: 40px;
-      background-color: #0b1220; /* Footer / Navbar Background Color (ন্যাভবার কালার) */
-      color: #94a3b8; /* Footer / Navbar Font Color (ফন্ট কালার) */
-      border-top: 1px solid #334155; /* Top Border Color (বর্ডার কালার) */
+      background-color: #0b1220;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -240,20 +474,131 @@
         <div class="mode-switch" role="tablist" aria-label="Activity Mode">
           <button type="button" class="mode-btn active" id="thirdPartyBtn" data-mode="3rd-party">3rd Party</button>
           <button type="button" class="mode-btn" id="cmrBtn" data-mode="cmr">CMR</button>
+          <button type="button" class="mode-btn" id="delayReasonBtn" data-mode="delay-reason">Delay Reason</button>
         </div>
       </div>
 
-      <label for="rawInput" id="inputLabel">Raw Format Input (3rd Party)</label>
-      <textarea id="rawInput" placeholder="Paste here..."></textarea>
+      <!-- Existing 3rd Party & CMR Panel -->
+      <div id="rawConverterPanel">
+        <label for="rawInput" id="inputLabel">Raw Format Input (3rd Party)</label>
+        <textarea id="rawInput" placeholder="Paste here..."></textarea>
 
-      <div class="actions">
-        <button type="button" class="action-btn btn-primary" id="submitBtn">Format Output</button>
-        <button type="button" class="action-btn btn-secondary" id="sampleBtn">Load Sample</button>
-        <button type="button" class="action-btn btn-secondary" id="clearBtn">Clear</button>
+        <div class="actions">
+          <button type="button" class="action-btn btn-primary" id="submitBtn">Format Output</button>
+          <button type="button" class="action-btn btn-secondary" id="sampleBtn">Load Sample</button>
+          <button type="button" class="action-btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- New Delay Reason Builder Panel -->
+      <div id="delayReasonPanel" style="display: none;">
+        <div class="delay-grid-top">
+          <div>
+            <label for="delaySiteId">Site ID</label>
+            <input type="text" id="delaySiteId" placeholder="Type or paste Site ID..." autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="delayMode">Mode</label>
+            <select id="delayMode">
+              <option value="">-- Select Mode --</option>
+              <option value="NVD">NVD</option>
+              <option value="MVD">MVD</option>
+              <option value="SVD">SVD</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="delayTeamEngr">Team / Engr.</label>
+            <select id="delayTeamEngr">
+              <option value="">-- Select --</option>
+              <option value="Team">Team</option>
+              <option value="Engr.">Engr.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="delay-field">
+          <label for="delayFeedback">Feedback</label>
+          <select id="delayFeedback">
+            <option value="">-- Select Feedback --</option>
+            <option value="EM Team visited the site and found diesel stolen. After refilling the diesel tank, they restarted the generator, and site is back on-air">
+              EM Team visited the site and found diesel stolen. After refilling the diesel tank, they restarted the generator, and site is back on-air
+            </option>
+            <option value="EM Team visited the site and found power cable stolen. After installing a temporary power cable, power was restored, and the site is now on-air">
+              EM Team visited the site and found power cable stolen. After installing a temporary power cable, power was restored, and the site is now on-air
+            </option>
+            <option value="Team facing Multiple SCECO Power failure, now power restored">
+              Team facing Multiple SCECO Power failure, now power restored
+            </option>
+          </select>
+        </div>
+
+        <div class="delay-bottom-row">
+          <div class="mail-box" id="mailBox">
+            <label>Mail Attached</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" class="mail-check" id="mailNo" value="No" />
+                No
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="mail-check" id="mailYes" value="Yes" />
+                Yes
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="delay-header-row">
+              <label style="margin-bottom: 0;">Delay Reason</label>
+              <div class="delay-header-controls">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="noDelayReasonCheck" />
+                  No Delay Reason
+                </label>
+
+                <div class="dropdown-wrapper" id="delayDropdownWrap">
+                  <button type="button" class="btn-select-dropdown" id="delaySelectBtn">Select</button>
+                  <div class="dropdown-menu" id="delayDropdownMenu" role="menu" aria-label="Delay Reasons">
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Theft & Vandalism#" />
+                      <span>#Theft &amp; Vandalism#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Major SEC Failure/Heavy Rain#" />
+                      <span>#Major SEC Failure/Heavy Rain#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Power Maintenance (Private Entity)#" />
+                      <span>#Power Maintenance (Private Entity)#</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="selected-reasons-box" id="selectedReasonsBox">
+              <span class="reason-placeholder">Selected Delay Reasons will appear here...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <label for="delayOutputBox">Format</label>
+        <div class="output-box" id="delayOutputBox"></div>
+
+        <div class="actions">
+          <button type="button" class="action-btn btn-success" id="delayCopyBtn">Copy</button>
+          <button type="button" class="action-btn btn-danger" id="delayClearBtn">Clear</button>
+        </div>
+        <div class="toast" id="delayToast"></div>
       </div>
     </div>
 
-    <div class="card">
+    <!-- Existing Output Card for 3rd Party & CMR -->
+    <div class="card" id="rawOutputCard">
       <label for="outputText">Formatted Output</label>
       <div class="output-box" id="outputText"></div>
 
@@ -310,13 +655,11 @@ Activity Details : CMR`
       ];
 
       function matchLineField(line) {
-        // Strip leading WhatsApp export prefixes like "[21/12, 11:43 pm] Abid Shaik:"
         const cleanedLine = line.replace(/^\s*\[[^\]]+\]\s*[^:]+:\s*/, "").trim();
         if (!cleanedLine) return null;
 
         for (const field of FIELD_ALIASES) {
           for (const pat of field.patterns) {
-            // Match label followed by any separator: :, ., ,, -, --, _, =, or whitespace
             const regex = new RegExp(
               `^${pat}\\s*(?:[:.,=\\-_]+|\\s+)\\s*(.*)$`,
               "i"
@@ -332,7 +675,6 @@ Activity Details : CMR`
 
       function normalizeSaTcn(text) {
         if (!text) return "";
-        // Match SA followed by -, space, or direct digits
         const saMatch = text.match(/\bSA[\s\-_]*(\d{6,})\b/i);
         if (saMatch) {
           return `SA-${saMatch[1]}`;
@@ -350,7 +692,6 @@ Activity Details : CMR`
           if (!parsed) continue;
 
           let val = parsed.value;
-          // If TCN label has no value on the same line, check the next non-empty line
           if (parsed.key === "tcnRaw" && !val) {
             for (let j = i + 1; j < lines.length; j++) {
               const nextTrimmed = lines[j].trim();
@@ -375,17 +716,14 @@ Activity Details : CMR`
         const operator = (data.operator || "").trim();
         const tcnRaw = (data.tcnRaw || "").trim();
 
-        // CRQ নাম্বার পুরো টেক্সট থেকে খুঁজবে (থাকলে ব্র্যাকেটে বসবে, না থাকলে বাদ)
         const crqMatch = text.match(/\bCRQ[-_\s]?[A-Z0-9]+\b/i);
         const crqNumber = crqMatch ? crqMatch[0].replace(/[-_\s]+/g, "").toUpperCase() : "";
 
-        // TCN থেকে CRQ আলাদা করে পরিষ্কার SA/TCN নম্বর বের করা (SA-..., SA..., SA ...)
         const tcnSource = `${tcnRaw} ${text}`;
         const saNormalized = normalizeSaTcn(tcnSource);
         const tcnWithoutCrq = crqMatch ? tcnRaw.replace(crqMatch[0], "") : tcnRaw;
         const tcnClean = saNormalized || tcnWithoutCrq.replace(/\[[^\]]+\][^:]*:\s*/g, "").replace(/\bMDT\b\s*:?/gi, "").replace(/[^a-zA-Z0-9-]/g, "").replace(/^-+|-+$/g, "");
 
-        // CMR এর জন্য PR নাম্বার
         const prMatch = (tcnRaw + "\n" + text).match(/\bPR\d+\b/i);
         const prNumber = prMatch ? prMatch[0].toUpperCase() : "";
 
@@ -464,15 +802,143 @@ Activity Details : CMR`
         $("#toast").text("");
       }
 
+      /* ---------------- Delay Reason Logic ---------------- */
+      function getSelectedDelayReasons() {
+        const list = [];
+        $(".delay-reason-option:checked").each(function () {
+          list.push($(this).val());
+        });
+        return list;
+      }
+
+      function renderSelectedReasonsBox() {
+        const noDelay = $("#noDelayReasonCheck").is(":checked");
+        const reasons = getSelectedDelayReasons();
+        const $box = $("#selectedReasonsBox");
+
+        if (noDelay) {
+          $box.html('<span class="reason-placeholder">No Delay Reason selected.</span>');
+          return;
+        }
+
+        if (!reasons.length) {
+          $box.html('<span class="reason-placeholder">Selected Delay Reasons will appear here...</span>');
+          return;
+        }
+
+        const chips = reasons
+          .map(
+            (r) =>
+              `<span class="reason-chip">${$("<div>").text(r).html()}<button type="button" class="remove-reason-btn" data-reason="${$("<div>").text(r).html()}" aria-label="Remove">&times;</button></span>`
+          )
+          .join("");
+
+        $box.html(chips);
+      }
+
+      function buildDelayFormatText() {
+        const siteId = $("#delaySiteId").val().trim();
+        const mode = $("#delayMode").val();
+        const teamEngr = $("#delayTeamEngr").val();
+        const feedback = $("#delayFeedback").val();
+        const mailYes = $("#mailYes").is(":checked");
+        const mailNo = $("#mailNo").is(":checked");
+        const noDelay = $("#noDelayReasonCheck").is(":checked");
+        const reasons = getSelectedDelayReasons();
+
+        if (!siteId && !mode && !teamEngr && !feedback && !mailYes && !mailNo && !noDelay && !reasons.length) {
+          return "";
+        }
+
+        const sitePart = siteId || "[Site ID]";
+        const modePart = mode ? `(${mode})` : "[Mode]";
+        const teamPart = teamEngr || "[Team or Engr.]";
+        const feedbackPart = feedback || "[Feedback]";
+
+        let out = `${sitePart}, ${modePart} as per ${teamPart}- ${feedbackPart}`;
+
+        if (mailYes) {
+          out += ", Mail Attached";
+        }
+
+        if (!noDelay && reasons.length) {
+          out += `. ${reasons.join(", ")}`;
+        }
+
+        return out;
+      }
+
+      function updateDelayPreview() {
+        renderSelectedReasonsBox();
+        $("#delayOutputBox").text(buildDelayFormatText());
+      }
+
+      function clearDelayValidationErrors() {
+        $("#delaySiteId, #delayMode, #delayTeamEngr, #delayFeedback, #mailBox, #selectedReasonsBox").removeClass("field-error");
+        $("#delayToast").removeClass("error").text("");
+      }
+
+      function validateDelayForm() {
+        clearDelayValidationErrors();
+        const missing = [];
+
+        const siteId = $("#delaySiteId").val().trim();
+        const mode = $("#delayMode").val();
+        const teamEngr = $("#delayTeamEngr").val();
+        const feedback = $("#delayFeedback").val();
+        const mailSelected = $("#mailYes").is(":checked") || $("#mailNo").is(":checked");
+        const noDelay = $("#noDelayReasonCheck").is(":checked");
+        const reasons = getSelectedDelayReasons();
+
+        if (!siteId) {
+          missing.push("Site ID");
+          $("#delaySiteId").addClass("field-error");
+        }
+        if (!mode) {
+          missing.push("Mode");
+          $("#delayMode").addClass("field-error");
+        }
+        if (!teamEngr) {
+          missing.push("Team / Engr.");
+          $("#delayTeamEngr").addClass("field-error");
+        }
+        if (!feedback) {
+          missing.push("Feedback");
+          $("#delayFeedback").addClass("field-error");
+        }
+        if (!mailSelected) {
+          missing.push("Mail Attached (Yes / No)");
+          $("#mailBox").addClass("field-error");
+        }
+        if (!noDelay && reasons.length === 0) {
+          missing.push("Delay Reason (or No Delay Reason)");
+          $("#selectedReasonsBox").addClass("field-error");
+        }
+
+        return missing;
+      }
+
       function switchMode(mode) {
         currentMode = mode;
         $(".mode-btn").removeClass("active");
         $(`.mode-btn[data-mode="${mode}"]`).addClass("active");
+        $("#delayDropdownMenu").removeClass("open");
+
+        if (mode === "delay-reason") {
+          $("#rawConverterPanel").hide();
+          $("#rawOutputCard").hide();
+          $("#delayReasonPanel").show();
+          updateDelayPreview();
+          return;
+        }
+
+        $("#delayReasonPanel").hide();
+        $("#rawConverterPanel").show();
+        $("#rawOutputCard").show();
 
         const labelText = mode === "cmr" ? "Raw Format Input (CMR)" : "Raw Format Input (3rd Party)";
         $("#inputLabel").text(labelText);
 
-        // মোড বদলালে বক্স খালি থাকবে (placeholder: Paste here...)
         $("#rawInput").val("").attr("placeholder", "Paste here...");
         $("#outputText").text("");
         $("#metaGrid").empty();
@@ -485,6 +951,10 @@ Activity Details : CMR`
 
       $("#cmrBtn").on("click", function () {
         switchMode("cmr");
+      });
+
+      $("#delayReasonBtn").on("click", function () {
+        switchMode("delay-reason");
       });
 
       $("#submitBtn").on("click", runFormat);
@@ -510,6 +980,104 @@ Activity Details : CMR`
         } catch {
           $("#toast").text("Could not be copied; please copy manually.");
         }
+      });
+
+      // Mutually exclusive Mail Attached checkboxes
+      $(".mail-check").on("change", function () {
+        if ($(this).is(":checked")) {
+          $(".mail-check").not(this).prop("checked", false);
+        }
+        clearDelayValidationErrors();
+        updateDelayPreview();
+      });
+
+      // Toggle Delay Reason dropdown
+      $("#delaySelectBtn").on("click", function (e) {
+        e.stopPropagation();
+        $("#delayDropdownMenu").toggleClass("open");
+      });
+
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest("#delayDropdownWrap").length) {
+          $("#delayDropdownMenu").removeClass("open");
+        }
+      });
+
+      // No Delay Reason checkbox
+      $("#noDelayReasonCheck").on("change", function () {
+        if ($(this).is(":checked")) {
+          $(".delay-reason-option").prop("checked", false);
+          $("#delaySelectBtn").prop("disabled", true).css("opacity", 0.55);
+          $("#delayDropdownMenu").removeClass("open");
+        } else {
+          $("#delaySelectBtn").prop("disabled", false).css("opacity", 1);
+        }
+        clearDelayValidationErrors();
+        updateDelayPreview();
+      });
+
+      // Delay Reason multi-select changes
+      $(document).on("change", ".delay-reason-option", function () {
+        if ($(this).is(":checked")) {
+          $("#noDelayReasonCheck").prop("checked", false);
+          $("#delaySelectBtn").prop("disabled", false).css("opacity", 1);
+        }
+        clearDelayValidationErrors();
+        updateDelayPreview();
+      });
+
+      // Remove chip
+      $(document).on("click", ".remove-reason-btn", function () {
+        const reason = $(this).attr("data-reason");
+        $(".delay-reason-option").each(function () {
+          if ($(this).val() === reason) {
+            $(this).prop("checked", false);
+          }
+        });
+        clearDelayValidationErrors();
+        updateDelayPreview();
+      });
+
+      // Live preview on input/select changes
+      $("#delaySiteId, #delayMode, #delayTeamEngr, #delayFeedback").on("input change", function () {
+        clearDelayValidationErrors();
+        updateDelayPreview();
+      });
+
+      // Validate & Copy for Delay Reason
+      $("#delayCopyBtn").on("click", async function () {
+        const missing = validateDelayForm();
+        if (missing.length > 0) {
+          $("#delayToast")
+            .addClass("error")
+            .text("Copy blocked! Please fill/select: " + missing.join(", "));
+          return;
+        }
+
+        const text = buildDelayFormatText();
+        $("#delayOutputBox").text(text);
+
+        try {
+          await navigator.clipboard.writeText(text);
+          $("#delayToast").removeClass("error").text("Copy successfully!");
+        } catch {
+          $("#delayToast").addClass("error").text("Could not be copied automatically; please copy manually.");
+        }
+      });
+
+      // Clear Delay Reason form
+      $("#delayClearBtn").on("click", function () {
+        $("#delaySiteId").val("");
+        $("#delayMode").val("");
+        $("#delayTeamEngr").val("");
+        $("#delayFeedback").val("");
+        $(".mail-check").prop("checked", false);
+        $("#noDelayReasonCheck").prop("checked", false);
+        $(".delay-reason-option").prop("checked", false);
+        $("#delaySelectBtn").prop("disabled", false).css("opacity", 1);
+        $("#delayDropdownMenu").removeClass("open");
+        clearDelayValidationErrors();
+        updateDelayPreview();
       });
 
       // পেজ লোডে বক্স সবসময় খালি থাকবে
