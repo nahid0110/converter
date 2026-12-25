@@ -31,13 +31,13 @@
       background: linear-gradient(135deg, #0f172a, #111827);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 24px 64px;
+      padding: 24px 24px 96px;
       display: flex;
       flex-direction: column;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 1040px;
       width: 100%;
       margin: 0 auto;
       flex: 1 0 auto;
@@ -254,7 +254,7 @@
       border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 10px;
-      z-index: 40;
+      z-index: 60;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
@@ -444,110 +444,6 @@
       margin: 18px 0;
     }
 
-    .sms-grid-top {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 700px) {
-      .sms-grid-top {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Two-column Region Dropdown for District */
-    .region-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px;
-      z-index: 50;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-    }
-
-    .region-dropdown-menu.open {
-      display: block;
-    }
-
-    .region-columns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .region-columns {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .region-col {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .region-col-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .region-item {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--text);
-      border: none;
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .region-item:hover,
-    .region-item.active {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      font-weight: 600;
-    }
-
-    .district-trigger-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
-
-    .district-trigger-btn:hover,
-    .district-trigger-btn.open {
-      border-color: var(--accent);
-    }
-
     /* Animated Gradient Select Button for SMS Alarm */
     @keyframes gradientPulseGlow {
       0% {
@@ -586,21 +482,93 @@
 
     /* 3-column Alarm Dropdown Menu */
     .alarm-grid-dropdown {
-      min-width: 680px;
+      width: min(920px, 92vw);
       max-width: 92vw;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
       right: 0;
-      padding: 12px;
+      padding: 16px;
+      background: #131c2e;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 14px;
     }
 
     .alarm-three-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px 10px;
+      gap: 14px;
     }
 
-    @media (max-width: 720px) {
+    .alarm-cat-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .alarm-cat-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .alarm-cat-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .cat-critical .alarm-cat-title {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .cat-critical { border-color: rgba(239, 68, 68, 0.28); }
+
+    .cat-power .alarm-cat-title {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .cat-power { border-color: rgba(245, 158, 11, 0.28); }
+
+    .cat-rectifier .alarm-cat-title {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .cat-rectifier { border-color: rgba(56, 189, 248, 0.28); }
+
+    .cat-generator .alarm-cat-title {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+    .cat-generator { border-color: rgba(168, 85, 247, 0.28); }
+
+    .cat-ac .alarm-cat-title {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border-color: rgba(20, 184, 166, 0.45);
+    }
+    .cat-ac { border-color: rgba(20, 184, 166, 0.28); }
+
+    .cat-other .alarm-cat-title {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .cat-other { border-color: rgba(34, 197, 94, 0.28); }
+
+    @media (max-width: 780px) {
       .alarm-grid-dropdown {
-        min-width: 300px;
+        width: 92vw;
+        right: auto;
+        left: 0;
       }
       .alarm-three-grid {
         grid-template-columns: 1fr;
@@ -610,9 +578,9 @@
     .sms-alarm-box {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      min-height: 92px;
-      padding: 12px;
+      border-radius: 12px;
+      min-height: 132px;
+      padding: 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -622,6 +590,21 @@
     .sms-preview-box {
       white-space: pre-line;
       color: #e2e8f0;
+      min-height: 145px;
+    }
+
+    .alarm-order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 700;
     }
 
     .sms-hint {
@@ -644,7 +627,7 @@
       align-items: center;
       justify-content: center;
       font-size: 0.82rem;
-      z-index: 50;
+      z-index: 30;
     }
   </style>
 </head>
@@ -752,16 +735,40 @@
                   <button type="button" class="btn-select-dropdown" id="delaySelectBtn">Select</button>
                   <div class="dropdown-menu" id="delayDropdownMenu" role="menu" aria-label="Delay Reasons">
                     <label class="dropdown-option">
-                      <input type="checkbox" class="delay-reason-option" value="#Theft & Vandalism#" />
-                      <span>#Theft &amp; Vandalism#</span>
+                      <input type="checkbox" class="delay-reason-option" value="#Premises Access (RT)#" />
+                      <span>#Premises Access (RT)#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Premises Access (Private Entity)#" />
+                      <span>#Premises Access (Private Entity)#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Premises Access (Government)#" />
+                      <span>#Premises Access (Government)#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Night Access (Border Area)#" />
+                      <span>#Night Access (Border Area)#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Night Access (Dangerous Area)#" />
+                      <span>#Night Access (Dangerous Area)#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#PG Accessibility issue#" />
+                      <span>#PG Accessibility issue#</span>
                     </label>
                     <label class="dropdown-option">
                       <input type="checkbox" class="delay-reason-option" value="#Major SEC Failure/Heavy Rain#" />
                       <span>#Major SEC Failure/Heavy Rain#</span>
                     </label>
                     <label class="dropdown-option">
-                      <input type="checkbox" class="delay-reason-option" value="#Power Maintenance (Private Entity)#" />
-                      <span>#Power Maintenance (Private Entity)#</span>
+                      <input type="checkbox" class="delay-reason-option" value="#Major SEC Failure/Sand Storm#" />
+                      <span>#Major SEC Failure/Sand Storm#</span>
+                    </label>
+                    <label class="dropdown-option">
+                      <input type="checkbox" class="delay-reason-option" value="#Night Access (Deep Valley)#" />
+                      <span>#Night Access (Deep Valley)#</span>
                     </label>
                   </div>
                 </div>
@@ -788,41 +795,9 @@
 
       <!-- SMS Builder Panel -->
       <div id="smsPanel" style="display: none;">
-        <div class="sms-grid-top">
-          <div>
-            <label for="smsSiteId">Site ID</label>
-            <input type="text" id="smsSiteId" placeholder="Type or paste Site ID..." autocomplete="off" />
-          </div>
-
-          <div class="dropdown-wrapper" id="smsDistrictDropdownWrap" style="display: block;">
-            <label for="smsDistrictBtn">District</label>
-            <input type="hidden" id="smsDistrict" value="" />
-            <button type="button" class="district-trigger-btn" id="smsDistrictBtn" aria-expanded="false">
-              <span id="smsDistrictLabel">-- Select District --</span>
-              <span>&#9662;</span>
-            </button>
-            <div class="region-dropdown-menu" id="smsDistrictMenu" role="menu" aria-label="Districts by Region">
-              <div class="region-columns">
-                <div class="region-col">
-                  <div class="region-col-title">East Region</div>
-                  <button type="button" class="region-item" data-district="Al Hasa">Al Hasa</button>
-                  <button type="button" class="region-item" data-district="Jubail">Jubail</button>
-                  <button type="button" class="region-item" data-district="Dammam">Dammam</button>
-                  <button type="button" class="region-item" data-district="North Border">North Border</button>
-                  <button type="button" class="region-item" data-district="Al Jouf">Al Jouf</button>
-                </div>
-                <div class="region-col">
-                  <div class="region-col-title">West Region</div>
-                  <button type="button" class="region-item" data-district="Madinah">Madinah</button>
-                  <button type="button" class="region-item" data-district="Makkah">Makkah</button>
-                  <button type="button" class="region-item" data-district="Yanbu">Yanbu</button>
-                  <button type="button" class="region-item" data-district="Jeddah">Jeddah</button>
-                  <button type="button" class="region-item" data-district="Taif">Taif</button>
-                  <button type="button" class="region-item" data-district="Tabuk">Tabuk</button>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="delay-field">
+          <label for="smsSiteId">Site ID</label>
+          <input type="text" id="smsSiteId" placeholder="Type or paste Site ID..." autocomplete="off" />
         </div>
 
         <div class="delay-field">
@@ -833,26 +808,49 @@
                 <button type="button" class="btn-sms-gradient" id="smsAlarmSelectBtn">Select</button>
                 <div class="dropdown-menu alarm-grid-dropdown" id="smsAlarmDropdownMenu" role="menu" aria-label="Alarm Options">
                   <div class="alarm-three-grid">
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Site Down" /><span>Site Down</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Door Open" /><span>Door Open</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fire alarm" /><span>Fire alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Commercial Power Failure" /><span>Commercial Power Failure</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Air Condition 1 Fault" /><span>Air Condition 1 Fault</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Air Condition 2 Fault" /><span>Air Condition 2 Fault</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Generator 1 Fault" /><span>Generator 1 Fault</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Generator 2 Fault" /><span>Generator 2 Fault</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Battery Discharge Alarm" /><span>Battery Discharge Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Major Power Failure" /><span>Major Power Failure</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Main Power Failure" /><span>Main Power Failure</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Fault Alarm" /><span>Rectifier Fault Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Major Alarm" /><span>Rectifier Major Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Minor Alarm" /><span>Rectifier Minor Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fm200 Released Alarm" /><span>Fm200 Released Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fuel Threft Alarm" /><span>Fuel Threft Alarm</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Gen Low Fuel Day Tank" /><span>Gen Low Fuel Day Tank</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Humidity" /><span>High Humidity</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Temp &amp; Humidity" /><span>High Temp &amp; Humidity</span></label>
-                    <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Temperature" /><span>High Temperature</span></label>
+                    <div class="alarm-cat-card cat-critical">
+                      <div class="alarm-cat-title">Critical Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Site Down" /><span>Site Down</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Door Alarm" /><span>Door Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fire alarm" /><span>Fire alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Tower light" /><span>Tower light</span></label>
+                    </div>
+                    <div class="alarm-cat-card cat-power">
+                      <div class="alarm-cat-title">Power Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Commercial Power Failure" /><span>Commercial Power Failure</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Battery Discharge Alarm" /><span>Battery Discharge Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Batter AC fail access control" /><span>Batter AC fail access control</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Major Power Failure" /><span>Major Power Failure</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Minor Power Failure" /><span>Minor Power Failure</span></label>
+                      
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Battery Dis / Commercial Power" /><span>Battery Dis / Commercial Power</span></label>
+                    </div>
+                    <div class="alarm-cat-card cat-rectifier">
+                      <div class="alarm-cat-title">Rectifier Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Fault Alarm" /><span>Rectifier Fault Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Major Alarm" /><span>Rectifier Major Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Rectifier Minor Alarm" /><span>Rectifier Minor Alarm</span></label>
+                    </div>
+                    <div class="alarm-cat-card cat-generator">
+                      <div class="alarm-cat-title">Generator Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Generator 1 Fault" /><span>Generator 1 Fault</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Generator 2 Fault" /><span>Generator 2 Fault</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fuel Threft Alarm" /><span>Fuel Threft Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Gen Low Fuel Day Tank" /><span>Gen Low Fuel Day Tank</span></label>
+                    </div>
+                    <div class="alarm-cat-card cat-ac">
+                      <div class="alarm-cat-title">Air Condition Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Air Condition 1 Fault" /><span>Air Condition 1 Fault</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Air Condition 2 Fault" /><span>Air Condition 2 Fault</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Temperature" /><span>High Temperature</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Humidity" /><span>High Humidity</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="High Temp & Humidity" /><span>High Temp & Humidity</span></label>
+                    </div>
+                    <div class="alarm-cat-card cat-other">
+                      <div class="alarm-cat-title">Other's Alarm</div>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fm200 Released Alarm" /><span>Fm200 Released Alarm</span></label>
+                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="System under-voltage" /><span>System under-voltage</span></label>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -862,7 +860,7 @@
           <div class="sms-alarm-box" id="selectedAlarmsBox">
             <span class="reason-placeholder">Selected Alarms will appear here...</span>
           </div>
-          <div class="sms-hint">Fixed symbol before alarm: ⚠ (select 1 or more alarms as needed)</div>
+          <div class="sms-hint">Fixed symbol before alarm: ⚠ (select 1 or more alarms in order: 1st, 2nd, 3rd...)</div>
         </div>
 
         <div class="section-divider"></div>
@@ -1274,7 +1272,6 @@ Activity Details : CMR`
         }
       });
 
-      // Mutually exclusive Mail Attached checkboxes
       $(".mail-check").on("change", function () {
         if ($(this).is(":checked")) {
           $(".mail-check").not(this).prop("checked", false);
@@ -1283,7 +1280,6 @@ Activity Details : CMR`
         updateDelayPreview();
       });
 
-      // Toggle Delay Reason dropdown
       $("#delaySelectBtn").on("click", function (e) {
         e.stopPropagation();
         $("#delayDropdownMenu").toggleClass("open");
@@ -1296,13 +1292,8 @@ Activity Details : CMR`
         if (!$(e.target).closest("#smsAlarmDropdownWrap").length) {
           $("#smsAlarmDropdownMenu").removeClass("open");
         }
-        if (!$(e.target).closest("#smsDistrictDropdownWrap").length) {
-          $("#smsDistrictMenu").removeClass("open");
-          $("#smsDistrictBtn").removeClass("open").attr("aria-expanded", "false");
-        }
       });
 
-      // No Delay Reason checkbox
       $("#noDelayReasonCheck").on("change", function () {
         if ($(this).is(":checked")) {
           $(".delay-reason-option").prop("checked", false);
@@ -1315,7 +1306,6 @@ Activity Details : CMR`
         updateDelayPreview();
       });
 
-      // Delay Reason multi-select changes
       $(document).on("change", ".delay-reason-option", function () {
         if ($(this).is(":checked")) {
           $("#noDelayReasonCheck").prop("checked", false);
@@ -1325,7 +1315,6 @@ Activity Details : CMR`
         updateDelayPreview();
       });
 
-      // Remove chip
       $(document).on("click", ".remove-reason-btn", function () {
         const reason = $(this).attr("data-reason");
         $(".delay-reason-option").each(function () {
@@ -1337,13 +1326,11 @@ Activity Details : CMR`
         updateDelayPreview();
       });
 
-      // Live preview on input/select changes
       $("#delaySiteId, #delayMode, #delayTeamEngr, #delayFeedback").on("input change", function () {
         clearDelayValidationErrors();
         updateDelayPreview();
       });
 
-      // Validate & Copy for Delay Reason
       $("#delayCopyBtn").on("click", async function () {
         const missing = validateDelayForm();
         if (missing.length > 0) {
@@ -1364,7 +1351,6 @@ Activity Details : CMR`
         }
       });
 
-      // Clear Delay Reason form
       $("#delayClearBtn").on("click", function () {
         $("#delaySiteId").val("");
         $("#delayMode").val("");
@@ -1380,12 +1366,42 @@ Activity Details : CMR`
       });
 
       /* ---------------- SMS Template Logic ---------------- */
+      const MODE_STORAGE_KEY = "raw_converter_active_mode";
+      const selectedSmsAlarmsOrder = [];
+
+      function saveActiveMode(mode) {
+        try {
+          localStorage.setItem(MODE_STORAGE_KEY, mode);
+        } catch (e) {}
+        try {
+          if (window.location.hash !== "#" + mode) {
+            history.replaceState(null, "", "#" + mode);
+          }
+        } catch (e) {}
+      }
+
+      function getSavedMode() {
+        const validModes = ["3rd-party", "cmr", "delay-reason", "sms"];
+        try {
+          const hashMode = (window.location.hash || "").replace(/^#/, "");
+          if (validModes.includes(hashMode)) return hashMode;
+        } catch (e) {}
+        try {
+          const storedMode = localStorage.getItem(MODE_STORAGE_KEY);
+          if (validModes.includes(storedMode)) return storedMode;
+        } catch (e) {}
+        return "3rd-party";
+      }
+
       function getSelectedSmsAlarms() {
-        const list = [];
-        $(".sms-alarm-option:checked").each(function () {
-          list.push($(this).val());
+        return selectedSmsAlarmsOrder.slice();
+      }
+
+      function syncSmsAlarmCheckboxes() {
+        $(".sms-alarm-option").each(function () {
+          const val = $(this).val();
+          $(this).prop("checked", selectedSmsAlarmsOrder.includes(val));
         });
-        return list;
       }
 
       function renderSelectedAlarmsBox() {
@@ -1399,8 +1415,8 @@ Activity Details : CMR`
 
         const chips = alarms
           .map(
-            (a) =>
-              `<span class="reason-chip">&#9888; ${$("<div>").text(a).html()}<button type="button" class="remove-alarm-btn" data-alarm="${$("<div>").text(a).html()}" aria-label="Remove">&times;</button></span>`
+            (a, idx) =>
+              `<span class="reason-chip"><span class="alarm-order-badge">${idx + 1}</span> &#9888; ${$("<div>").text(a).html()}<button type="button" class="remove-alarm-btn" data-alarm="${$("<div>").text(a).html()}" aria-label="Remove">&times;</button></span>`
           )
           .join("");
 
@@ -1409,15 +1425,13 @@ Activity Details : CMR`
 
       function buildSmsMessageText() {
         const siteId = $("#smsSiteId").val().trim();
-        const district = $("#smsDistrict").val();
         const alarms = getSelectedSmsAlarms();
 
         const siteLine = `Site ID : ${siteId}`;
-        const districtLine = `District: ${district}`;
         const alarmText = alarms.length ? alarms.join(", ") : "";
         const alarmLine = `⚠ *${alarmText}*`;
 
-        return `${siteLine}\n${districtLine}\n\n${alarmLine}\n\nPlease check this issue...`;
+        return `${siteLine}\n\n${alarmLine}\n\nPlease check this issue...`;
       }
 
       function updateSmsPreview() {
@@ -1426,7 +1440,7 @@ Activity Details : CMR`
       }
 
       function clearSmsValidationErrors() {
-        $("#smsSiteId, #smsDistrictBtn, #selectedAlarmsBox").removeClass("field-error");
+        $("#smsSiteId, #selectedAlarmsBox").removeClass("field-error");
         $("#smsToast").removeClass("error").text("");
       }
 
@@ -1435,16 +1449,11 @@ Activity Details : CMR`
         const missing = [];
 
         const siteId = $("#smsSiteId").val().trim();
-        const district = $("#smsDistrict").val();
         const alarms = getSelectedSmsAlarms();
 
         if (!siteId) {
           missing.push("Site ID");
           $("#smsSiteId").addClass("field-error");
-        }
-        if (!district) {
-          missing.push("District");
-          $("#smsDistrictBtn").addClass("field-error");
         }
         if (alarms.length < 1) {
           missing.push("Alarm (select at least 1)");
@@ -1458,44 +1467,33 @@ Activity Details : CMR`
         switchMode("sms");
       });
 
-      // Toggle East/West District dropdown
-      $("#smsDistrictBtn").on("click", function (e) {
-        e.stopPropagation();
-        const isOpen = $("#smsDistrictMenu").hasClass("open");
-        $("#smsDistrictMenu").toggleClass("open", !isOpen);
-        $(this).toggleClass("open", !isOpen).attr("aria-expanded", String(!isOpen));
-      });
-
-      $(document).on("click", ".region-item", function () {
-        const district = $(this).attr("data-district");
-        $("#smsDistrict").val(district);
-        $("#smsDistrictLabel").text(district);
-        $(".region-item").removeClass("active");
-        $(this).addClass("active");
-        $("#smsDistrictMenu").removeClass("open");
-        $("#smsDistrictBtn").removeClass("open").attr("aria-expanded", "false");
-        clearSmsValidationErrors();
-        updateSmsPreview();
-      });
-
-      // Toggle Alarm dropdown
       $("#smsAlarmSelectBtn").on("click", function (e) {
         e.stopPropagation();
         $("#smsAlarmDropdownMenu").toggleClass("open");
       });
 
       $(document).on("change", ".sms-alarm-option", function () {
+        const val = $(this).val();
+        const isChecked = $(this).is(":checked");
+        const existingIdx = selectedSmsAlarmsOrder.indexOf(val);
+
+        if (isChecked && existingIdx === -1) {
+          selectedSmsAlarmsOrder.push(val);
+        } else if (!isChecked && existingIdx !== -1) {
+          selectedSmsAlarmsOrder.splice(existingIdx, 1);
+        }
+
         clearSmsValidationErrors();
         updateSmsPreview();
       });
 
       $(document).on("click", ".remove-alarm-btn", function () {
         const alarm = $(this).attr("data-alarm");
-        $(".sms-alarm-option").each(function () {
-          if ($(this).val() === alarm) {
-            $(this).prop("checked", false);
-          }
-        });
+        const idx = selectedSmsAlarmsOrder.indexOf(alarm);
+        if (idx !== -1) {
+          selectedSmsAlarmsOrder.splice(idx, 1);
+        }
+        syncSmsAlarmCheckboxes();
         clearSmsValidationErrors();
         updateSmsPreview();
       });
@@ -1527,19 +1525,20 @@ Activity Details : CMR`
 
       $("#smsClearBtn").on("click", function () {
         $("#smsSiteId").val("");
-        $("#smsDistrict").val("");
-        $("#smsDistrictLabel").text("-- Select District --");
-        $(".region-item").removeClass("active");
-        $("#smsDistrictMenu").removeClass("open");
-        $("#smsDistrictBtn").removeClass("open").attr("aria-expanded", "false");
-        $(".sms-alarm-option").prop("checked", false);
+        selectedSmsAlarmsOrder.length = 0;
+        syncSmsAlarmCheckboxes();
         $("#smsAlarmDropdownMenu").removeClass("open");
         clearSmsValidationErrors();
         updateSmsPreview();
       });
 
-      // পেজ লোডে বক্স সবসময় খালি থাকবে
-      switchMode("3rd-party");
+      const _origSwitchMode = switchMode;
+      switchMode = function (mode) {
+        _origSwitchMode(mode);
+        saveActiveMode(mode);
+      };
+
+      switchMode(getSavedMode());
     });
   </script>
 </body>
