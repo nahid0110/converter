@@ -160,6 +160,39 @@
       margin-bottom: 16px;
     }
 
+    .sms-site-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .sms-site-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .high-intermittent-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.16));
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 240px;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+    }
+
+    .high-intermittent-title {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px !important;
+      font-weight: 700 !important;
+      color: #fde68a !important;
+      letter-spacing: 0.02em;
+    }
+
     .delay-bottom-row {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -444,7 +477,6 @@
       margin: 18px 0;
     }
 
-    /* Animated Gradient Select Button for SMS Alarm */
     @keyframes gradientPulseGlow {
       0% {
         background-position: 0% 50%;
@@ -480,7 +512,6 @@
       filter: brightness(1.12);
     }
 
-    /* 3-column Alarm Dropdown Menu */
     .alarm-grid-dropdown {
       width: min(920px, 92vw);
       max-width: 92vw;
@@ -613,7 +644,6 @@
       margin-top: 6px;
     }
 
-    /* Bottom Footer / Navbar bar */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -795,9 +825,27 @@
 
       <!-- SMS Builder Panel -->
       <div id="smsPanel" style="display: none;">
-        <div class="delay-field">
-          <label for="smsSiteId">Site ID</label>
-          <input type="text" id="smsSiteId" placeholder="Type or paste Site ID..." autocomplete="off" />
+        <div class="sms-site-row">
+          <div>
+            <label for="smsSiteId">Site ID</label>
+            <input type="text" id="smsSiteId" placeholder="Type or paste Site ID..." autocomplete="off" />
+          </div>
+
+          <div class="high-intermittent-box" id="highIntermittentBox">
+            <div class="high-intermittent-title">
+              <span>High Intermittent</span>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" class="sms-hi-check" id="smsHighIntermittentNo" value="No" />
+                No
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" class="sms-hi-check" id="smsHighIntermittentYes" value="Yes" />
+                Yes
+              </label>
+            </div>
+          </div>
         </div>
 
         <div class="delay-field">
@@ -822,7 +870,6 @@
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Batter AC fail access control" /><span>Batter AC fail access control</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Major Power Failure" /><span>Major Power Failure</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Minor Power Failure" /><span>Minor Power Failure</span></label>
-                      
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Battery Dis / Commercial Power" /><span>Battery Dis / Commercial Power</span></label>
                     </div>
                     <div class="alarm-cat-card cat-rectifier">
@@ -1426,10 +1473,15 @@ Activity Details : CMR`
       function buildSmsMessageText() {
         const siteId = $("#smsSiteId").val().trim();
         const alarms = getSelectedSmsAlarms();
+        const hiYes = $("#smsHighIntermittentYes").is(":checked");
 
         const siteLine = `Site ID : ${siteId}`;
         const alarmText = alarms.length ? alarms.join(", ") : "";
-        const alarmLine = `⚠ *${alarmText}*`;
+        let alarmLine = `⚠ *${alarmText}*`;
+
+        if (hiYes) {
+          alarmLine += `\n⇄ _High Intermittent_`;
+        }
 
         return `${siteLine}\n\n${alarmLine}\n\nPlease check this issue & share ETA...`;
       }
@@ -1440,7 +1492,7 @@ Activity Details : CMR`
       }
 
       function clearSmsValidationErrors() {
-        $("#smsSiteId, #selectedAlarmsBox").removeClass("field-error");
+        $("#smsSiteId, #selectedAlarmsBox, #highIntermittentBox").removeClass("field-error");
         $("#smsToast").removeClass("error").text("");
       }
 
@@ -1450,10 +1502,15 @@ Activity Details : CMR`
 
         const siteId = $("#smsSiteId").val().trim();
         const alarms = getSelectedSmsAlarms();
+        const hiSelected = $("#smsHighIntermittentYes").is(":checked") || $("#smsHighIntermittentNo").is(":checked");
 
         if (!siteId) {
           missing.push("Site ID");
           $("#smsSiteId").addClass("field-error");
+        }
+        if (!hiSelected) {
+          missing.push("High Intermittent (Yes / No)");
+          $("#highIntermittentBox").addClass("field-error");
         }
         if (alarms.length < 1) {
           missing.push("Alarm (select at least 1)");
@@ -1462,6 +1519,14 @@ Activity Details : CMR`
 
         return missing;
       }
+
+      $(".sms-hi-check").on("change", function () {
+        if ($(this).is(":checked")) {
+          $(".sms-hi-check").not(this).prop("checked", false);
+        }
+        clearSmsValidationErrors();
+        updateSmsPreview();
+      });
 
       $("#smsBtn").on("click", function () {
         switchMode("sms");
@@ -1525,6 +1590,7 @@ Activity Details : CMR`
 
       $("#smsClearBtn").on("click", function () {
         $("#smsSiteId").val("");
+        $(".sms-hi-check").prop("checked", false);
         selectedSmsAlarmsOrder.length = 0;
         syncSmsAlarmCheckboxes();
         $("#smsAlarmDropdownMenu").removeClass("open");
