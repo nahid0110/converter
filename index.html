@@ -901,6 +901,7 @@
                       <div class="alarm-cat-title">Other's Alarm</div>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fm200 Released Alarm" /><span>Fm200 Released Alarm</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="System under-voltage" /><span>System under-voltage</span></label>
+                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="OPP Over Voltage" /><span>OPP Over Voltage</span></label>
                     </div>
                   </div>
                 </div>
@@ -1484,7 +1485,7 @@ Activity Details : CMR`
         let alarmLine = `⚠ *${alarmText}*`;
 
         if (hiYes) {
-          alarmLine += `\n⇄ _High Intermittent_`;
+          alarmLine += `\n⇄ _High Fluctuating_`;
         }
 
         return `${siteLine}\n\n${alarmLine}\n\nPlease check this issue & share ETA...`;
