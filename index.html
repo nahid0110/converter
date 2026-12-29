@@ -1481,7 +1481,7 @@ Activity Details : CMR`
         const alarms = getSelectedSmsAlarms();
         const hiYes = $("#smsHighIntermittentYes").is(":checked");
 
-        const siteLine = `Site ID : ${siteId}`;
+        const siteLine = `Site ID : *${siteId}*`;
         const alarmText = alarms.length ? alarms.join(", ") : "";
         let alarmLine = `⚠ *${alarmText}*`;
 
