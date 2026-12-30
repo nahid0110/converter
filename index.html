@@ -138,6 +138,10 @@
       border-color: var(--accent);
     }
 
+    #smsSiteId {
+      text-transform: uppercase;
+    }
+
     .field-error {
       border-color: var(--danger) !important;
       box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
@@ -323,6 +327,41 @@
       accent-color: var(--accent);
       flex-shrink: 0;
       cursor: pointer;
+    }
+
+    /* Premium Red Highlight Box for Site Down */
+    .site-down-premium-box {
+      display: flex !important;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(153, 27, 27, 0.42));
+      border: 1.5px solid #ef4444;
+      border-radius: 10px;
+      padding: 10px 12px !important;
+      margin-bottom: 10px !important;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .site-down-premium-box:hover {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.42), rgba(185, 28, 28, 0.5)) !important;
+      border-color: #f87171;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .site-down-premium-box input[type="checkbox"] {
+      margin-top: 0 !important;
+      width: 18px !important;
+      height: 18px !important;
+      accent-color: #ef4444 !important;
+    }
+
+    .site-down-premium-box span {
+      color: #fee2e2;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 0.92rem;
     }
 
     .selected-reasons-box {
@@ -589,11 +628,20 @@
     .cat-ac { border-color: rgba(20, 184, 166, 0.28); }
 
     .cat-other .alarm-cat-title {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(16, 185, 129, 0.25);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
     }
-    .cat-other { border-color: rgba(34, 197, 94, 0.28); }
+    .cat-other {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.55), rgba(11, 18, 32, 0.92));
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(167, 243, 208, 0.15);
+    }
+    .cat-other:hover {
+      border-color: #34d399;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(167, 243, 208, 0.22);
+    }
 
     @media (max-width: 780px) {
       .alarm-grid-dropdown {
@@ -616,6 +664,13 @@
       flex-wrap: wrap;
       gap: 8px;
       align-content: flex-start;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sms-alarm-box:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
 
     .sms-preview-box {
@@ -642,6 +697,89 @@
       color: var(--muted);
       font-size: 0.82rem;
       margin-top: 6px;
+    }
+
+    /* Centered Premium Copy / Validation Popup */
+    .status-modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .status-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .status-modal-box {
+      min-width: 320px;
+      max-width: min(460px, 90vw);
+      padding: 24px 28px;
+      border-radius: 16px;
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .status-modal-overlay.show .status-modal-box {
+      transform: scale(1);
+    }
+
+    .status-modal-box.success {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.96), rgba(5, 46, 22, 0.98));
+      border: 2px solid #22c55e;
+      box-shadow: 0 0 36px rgba(34, 197, 94, 0.45), 0 18px 40px rgba(0, 0, 0, 0.55);
+      color: #dcfce7;
+    }
+
+    .status-modal-box.error {
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.96), rgba(69, 10, 10, 0.98));
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.48), 0 18px 40px rgba(0, 0, 0, 0.55);
+      color: #fee2e2;
+    }
+
+    .status-modal-icon {
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .status-modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .status-modal-box.success .status-modal-title {
+      color: #86efac;
+    }
+
+    .status-modal-box.error .status-modal-title {
+      color: #fca5a5;
+    }
+
+    .status-modal-message {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .status-modal-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: rgba(254, 226, 226, 0.8);
     }
 
     .bottom-bar {
@@ -862,7 +1000,7 @@
                   <div class="alarm-three-grid">
                     <div class="alarm-cat-card cat-critical">
                       <div class="alarm-cat-title">Critical Alarm</div>
-                      <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Site Down" /><span>Site Down</span></label>
+                      <label class="dropdown-option site-down-premium-box"><input type="checkbox" class="sms-alarm-option" value="Site Down" /><span>Site Down</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Door Alarm" /><span>Door Alarm</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Fire alarm" /><span>Fire alarm</span></label>
                       <label class="dropdown-option"><input type="checkbox" class="sms-alarm-option" value="Tower light" /><span>Tower light</span></label>
@@ -910,7 +1048,7 @@
             </div>
           </div>
 
-          <div class="sms-alarm-box" id="selectedAlarmsBox">
+          <div class="sms-alarm-box" id="selectedAlarmsBox" title="Click to select alarms">
             <span class="reason-placeholder">Selected Alarms will appear here...</span>
           </div>
           <div class="sms-hint">Fixed symbol before alarm: ⚠ (select 1 or more alarms in order: 1st, 2nd, 3rd...)</div>
@@ -943,6 +1081,16 @@
     </div>
   </div>
 
+  <!-- Centered Status Popup Modal -->
+  <div class="status-modal-overlay" id="statusModalOverlay" role="alertdialog" aria-live="assertive" aria-modal="true">
+    <div class="status-modal-box" id="statusModalBox">
+      <div class="status-modal-icon" id="statusModalIcon"></div>
+      <div class="status-modal-title" id="statusModalTitle"></div>
+      <div class="status-modal-message" id="statusModalMessage"></div>
+      <div class="status-modal-hint" id="statusModalHint" style="display: none;">Click anywhere to close</div>
+    </div>
+  </div>
+
   <!-- Footer / Bottom Navbar -->
   <footer class="bottom-bar" aria-label="Developer Credit">
     Develop by Iqbal
@@ -951,6 +1099,49 @@
   <script>
     $(function () {
       let currentMode = "3rd-party";
+      let statusModalTimer = null;
+
+      function hideStatusModal() {
+        if (statusModalTimer) {
+          clearTimeout(statusModalTimer);
+          statusModalTimer = null;
+        }
+        $("#statusModalOverlay").removeClass("show");
+      }
+
+      function showStatusModal(type, title, message) {
+        if (statusModalTimer) {
+          clearTimeout(statusModalTimer);
+          statusModalTimer = null;
+        }
+
+        const $box = $("#statusModalBox");
+        $box.removeClass("success error").addClass(type);
+
+        if (type === "success") {
+          $("#statusModalIcon").text("✓");
+          $("#statusModalHint").hide();
+        } else {
+          $("#statusModalIcon").text("⚠");
+          $("#statusModalHint").show();
+        }
+
+        $("#statusModalTitle").text(title);
+        $("#statusModalMessage").text(message);
+        $("#statusModalOverlay").addClass("show");
+
+        if (type === "success") {
+          statusModalTimer = setTimeout(function () {
+            hideStatusModal();
+          }, 1500);
+        }
+      }
+
+      $("#statusModalOverlay").on("click", function () {
+        if ($("#statusModalBox").hasClass("error")) {
+          hideStatusModal();
+        }
+      });
 
       const samples = {
         "3rd-party": `Site ID : ZTB237
@@ -974,6 +1165,21 @@ PR00045896074
 Activity :CMR
 Activity Details : CMR`
       };
+
+      const BOLD_UNICODE_MAP = {
+        "A": "𝐀", "B": "𝐁", "C": "𝐂", "D": "𝐃", "E": "𝐄", "F": "𝐅", "G": "𝐆", "H": "𝐇", "I": "𝐈", "J": "𝐉",
+        "K": "𝐊", "L": "𝐋", "M": "𝐌", "N": "𝐍", "O": "𝐎", "P": "𝐏", "Q": "𝐐", "R": "𝐑", "S": "𝐒", "T": "𝐓",
+        "U": "𝐔", "V": "𝐕", "W": "𝐖", "X": "𝐗", "Y": "𝐘", "Z": "𝐙",
+        "0": "𝟎", "1": "𝟏", "2": "𝟐", "3": "𝟑", "4": "𝟒", "5": "𝟓", "6": "𝟔", "7": "𝟕", "8": "𝟖", "9": "𝟗"
+      };
+
+      function toBoldUnicodeFont(text) {
+        return text
+          .toUpperCase()
+          .split("")
+          .map((ch) => BOLD_UNICODE_MAP[ch] || ch)
+          .join("");
+      }
 
       const FIELD_ALIASES = [
         { key: "siteId", patterns: ["site\\s*id"] },
@@ -1342,7 +1548,10 @@ Activity Details : CMR`
         if (!$(e.target).closest("#delayDropdownWrap").length) {
           $("#delayDropdownMenu").removeClass("open");
         }
-        if (!$(e.target).closest("#smsAlarmDropdownWrap").length) {
+        if (
+          !$(e.target).closest("#smsAlarmDropdownWrap").length &&
+          !$(e.target).closest("#selectedAlarmsBox").length
+        ) {
           $("#smsAlarmDropdownMenu").removeClass("open");
         }
       });
@@ -1387,9 +1596,7 @@ Activity Details : CMR`
       $("#delayCopyBtn").on("click", async function () {
         const missing = validateDelayForm();
         if (missing.length > 0) {
-          $("#delayToast")
-            .addClass("error")
-            .text("Copy blocked! Please fill/select: " + missing.join(", "));
+          showStatusModal("error", "Copy blocked!", "Please fill up: " + missing.join(", "));
           return;
         }
 
@@ -1398,9 +1605,9 @@ Activity Details : CMR`
 
         try {
           await navigator.clipboard.writeText(text);
-          $("#delayToast").removeClass("error").text("Copy successfully!");
+          showStatusModal("success", "Copy successfully!", "");
         } catch {
-          $("#delayToast").addClass("error").text("Could not be copied automatically; please copy manually.");
+          showStatusModal("error", "Copy failed!", "Could not be copied automatically; please copy manually.");
         }
       });
 
@@ -1478,10 +1685,11 @@ Activity Details : CMR`
 
       function buildSmsMessageText() {
         const siteId = $("#smsSiteId").val().trim();
+        const styledSiteId = siteId ? toBoldUnicodeFont(siteId) : "";
         const alarms = getSelectedSmsAlarms();
         const hiYes = $("#smsHighIntermittentYes").is(":checked");
 
-        const siteLine = `Site ID : *${siteId}*`;
+        const siteLine = `Site ID : *${styledSiteId}*`;
         const alarmText = alarms.length ? alarms.join(", ") : "";
         let alarmLine = `⚠ *${alarmText}*`;
 
@@ -1515,7 +1723,7 @@ Activity Details : CMR`
           $("#smsSiteId").addClass("field-error");
         }
         if (!hiSelected) {
-          missing.push("High Intermittent (Yes / No)");
+          missing.push("High Fluctuating (Yes / No)");
           $("#highIntermittentBox").addClass("field-error");
         }
         if (alarms.length < 1) {
@@ -1543,6 +1751,14 @@ Activity Details : CMR`
         $("#smsAlarmDropdownMenu").toggleClass("open");
       });
 
+      $("#selectedAlarmsBox").on("click", function (e) {
+        if ($(e.target).closest(".remove-alarm-btn").length) {
+          return;
+        }
+        e.stopPropagation();
+        $("#smsAlarmDropdownMenu").toggleClass("open");
+      });
+
       $(document).on("change", ".sms-alarm-option", function () {
         const val = $(this).val();
         const isChecked = $(this).is(":checked");
@@ -1558,7 +1774,8 @@ Activity Details : CMR`
         updateSmsPreview();
       });
 
-      $(document).on("click", ".remove-alarm-btn", function () {
+      $(document).on("click", ".remove-alarm-btn", function (e) {
+        e.stopPropagation();
         const alarm = $(this).attr("data-alarm");
         const idx = selectedSmsAlarmsOrder.indexOf(alarm);
         if (idx !== -1) {
@@ -1570,6 +1787,15 @@ Activity Details : CMR`
       });
 
       $("#smsSiteId").on("input change", function () {
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        const upperVal = $(this).val().toUpperCase();
+        if ($(this).val() !== upperVal) {
+          $(this).val(upperVal);
+          if (typeof start === "number" && typeof end === "number") {
+            this.setSelectionRange(start, end);
+          }
+        }
         clearSmsValidationErrors();
         updateSmsPreview();
       });
@@ -1577,9 +1803,7 @@ Activity Details : CMR`
       $("#smsCopyBtn").on("click", async function () {
         const missing = validateSmsForm();
         if (missing.length > 0) {
-          $("#smsToast")
-            .addClass("error")
-            .text("Copy blocked! Please fill/select: " + missing.join(", "));
+          showStatusModal("error", "Copy blocked!", "Please fill up: " + missing.join(", "));
           return;
         }
 
@@ -1588,9 +1812,9 @@ Activity Details : CMR`
 
         try {
           await navigator.clipboard.writeText(text);
-          $("#smsToast").removeClass("error").text("Copy successfully!");
+          showStatusModal("success", "Copy successfully!", "");
         } catch {
-          $("#smsToast").addClass("error").text("Could not be copied automatically; please copy manually.");
+          showStatusModal("error", "Copy failed!", "Could not be copied automatically; please copy manually.");
         }
       });
 
