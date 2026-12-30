@@ -1676,11 +1676,15 @@ Activity Details : CMR`
         const chips = alarms
           .map(
             (a, idx) =>
-              `<span class="reason-chip"><span class="alarm-order-badge">${idx + 1}</span> &#9888; ${$("<div>").text(a).html()}<button type="button" class="remove-alarm-btn" data-alarm="${$("<div>").text(a).html()}" aria-label="Remove">&times;</button></span>`
+              `<span class="reason-chip"><span class="alarm-order-badge">${idx + 1}</span> ${getAlarmEmoji(a)} ${$("<div>").text(a).html()}<button type="button" class="remove-alarm-btn" data-alarm="${$("<div>").text(a).html()}" aria-label="Remove">&times;</button></span>`
           )
           .join("");
 
         $box.html(chips);
+      }
+
+      function getAlarmEmoji(alarm) {
+        return alarm.trim().toLowerCase() === "site down" ? "🚨" : "⚠️";
       }
 
       function buildSmsMessageText() {
@@ -1690,8 +1694,9 @@ Activity Details : CMR`
         const hiYes = $("#smsHighIntermittentYes").is(":checked");
 
         const siteLine = `Site ID : *${styledSiteId}*`;
-        const alarmText = alarms.length ? alarms.join(", ") : "";
-        let alarmLine = `⚠ *${alarmText}*`;
+        let alarmLine = alarms.length
+          ? alarms.map((a) => `${getAlarmEmoji(a)} *${a}*`).join("\n")
+          : `⚠️ **`;
 
         if (hiYes) {
           alarmLine += `\n⇄ _High Fluctuating_`;
